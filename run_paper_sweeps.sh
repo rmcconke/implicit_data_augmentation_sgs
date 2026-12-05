@@ -44,6 +44,10 @@ for f in configs/sweeps/seeds/*.yaml; do
     $SB "$f" "seeds_$(basename "$f" .yaml)"
 done
 
+# Depth sweeps of Appendix A (depth 4 comes from the parameter sweeps above)
+for f in configs/sweeps/depth/ESCNN_*.yaml; do $SB "$f" depth_ESCNN; done
+for f in configs/sweeps/depth/CNNaug_*.yaml; do $SB "$f" depth_CNNaug; done
+
 # Filter ratios (cross-filter-width test). Needs the fs2/fs8 datasets first:
 #   uv run dataset_creation/sgs_filter_ratios.py
 # for f in configs/sweeps/ratios/*.yaml; do

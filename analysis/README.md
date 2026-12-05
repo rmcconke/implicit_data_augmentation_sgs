@@ -1,6 +1,6 @@
 # Reproducing the paper's tables, figures and numbers
 
-This folder holds the scripts that turn the trained models in `outputs/` into the tables, figures and quoted numbers of the paper. All of them use the `26_09` runs (rotation-invariant loss). Run every command from the repository root with the project environment (`.venv/bin/python`, or `uv run python`). Each script has a docstring that says what it computes and which table or figure it produces, and `--help` lists its options.
+This folder holds the scripts that turn the trained models in `outputs/` into the tables, figures and quoted numbers of the paper. All of them use the `26_09` runs (rotation-invariant loss), plus the `26_12` depth-sweep runs for Figs. 8 and 9. Run every command from the repository root with the project environment (`.venv/bin/python`, or `uv run python`). Each script has a docstring that says what it computes and which table or figure it produces, and `--help` lists its options.
 
 Outputs go to `analysis/results/` by default (ignored by git, since everything there can be regenerated). Scripts that read model predictions need the filtered JHTDB datasets built with `dataset_creation/` at the paths in the run configs. Scripts marked GPU were run on one NVIDIA L40S or H100 through Slurm; the others run on a CPU in seconds to minutes.
 
@@ -27,9 +27,11 @@ Three scripts write files that others read:
 | Table 4 (RMS ratio and NMSE, all rows) | `analysis/clark_metrics.py`, `analysis/clark_report.py` | `python analysis/clark_metrics.py all` (GPU), then `python analysis/clark_report.py` |
 | Table 5 (SGS dissipation), trained models | `src/analyze_dissipation.py` | `python src/analyze_dissipation.py <run dir>` for each run in `dissipation_targets.txt` (GPU; `sbatch sbatch_dissipation.sh`) |
 | Table 5, Clark row | `analysis/clark_metrics.py` | as for Table 4 |
+| Table 5, backscatter rate column (all rows), and the backscatter numbers in Section 3.3 | `analysis/backscatter.py` | `python analysis/backscatter.py` (GPU, or `--device cpu` in about a minute) |
 | Table 6 (filter width transfer) | `src/analyze_cross_ratio.py` | `python src/analyze_cross_ratio.py <run dir>` for each run in `xratio_targets.txt` (GPU; `sbatch sbatch_cross_ratio.sh`); needs the fs2 and fs8 datasets from `dataset_creation/sgs_filter_ratios.py` |
 | Table 7 (per-component correlation), trained models | `src/analyze_components.py` | `python src/analyze_components.py <run dir>` for each run in `component_targets.txt` (GPU; `sbatch sbatch_components.sh`) |
 | Table 7, Clark row | `analysis/clark_metrics.py` | as for Table 4 |
+| Table 10 (per-component NMSE) | `src/analyze_components.py`, `analysis/clark_metrics.py` | as for Table 7 (the NMSE is stored next to the correlation) |
 | Fig. 3 (equivariance error against training-set size) | `analysis/equiv_error_frob.py`, `analysis/figures/plot_sweeps.py` | `python analysis/equiv_error_frob.py`, then `python analysis/figures/plot_sweeps.py` (writes `implicit_augmentation.pdf`) |
 | Fig. 3 slopes and extrapolated crossing (Section 3.1) | `analysis/fig3_slopes.py`, `analysis/figures/check_numbers.py` | `python analysis/fig3_slopes.py`; `python analysis/figures/check_numbers.py` |
 | $\mathcal{E}_\mathrm{equiv}$ values quoted in the text, including the equivariant models at round-off | `analysis/equiv_error_frob.py` | `python analysis/equiv_error_frob.py` (one row per run in the CSV) |
@@ -39,8 +41,8 @@ Three scripts write files that others read:
 | Other Section 3.2 numbers (loss reduction across the ESCNN sweep, data-size sweep slopes) | `analysis/figures/check_numbers.py` | `python analysis/figures/check_numbers.py` |
 | Inference times in Figs. 5(b) and 6(b) | stored as `time_10M_points` in each run's `*_eval_results.npy` by `src/eval_model.py` (H100) | `python src/eval_model.py <run dir>` |
 | Fig. 7 (predicted stress magnitude on one test box) | `analysis/fig7_per_box.py` (wraps `plots/plot_results_sgs.py`) | `python analysis/fig7_per_box.py --figure` (GPU recommended) |
-
-The depth sweeps of Appendix A (Figs. 8 and 9) were not stored; see the top-level `README.md`.
+| Figs. 8 and 9 (depth sweeps, Appendix A) | `analysis/figures/plot_depth_sweeps.py` | `python analysis/figures/plot_depth_sweeps.py` (reads `outputs/depth_*` and the depth-4 runs of `outputs/{ESCNN,CNNaug}_params`) |
+| Fig. 10 (PDF of the SGS dissipation, Appendix C) | `analysis/figures/plot_backscatter.py` | `python analysis/backscatter.py`, then `python analysis/figures/plot_backscatter.py` |
 
 ## Supporting checks
 

@@ -78,3 +78,6 @@ analysis/data/
 # Slurm logs (large, machine-specific)
 logs/
 outputs/test_runs/
+
+# Depth-sweep checkpoints (5.7 GB), available on request
+outputs/depth_*/*/*_checkpoint.pt
