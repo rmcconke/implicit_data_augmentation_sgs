@@ -1,6 +1,6 @@
 # Rotational equivariance and locality in data-driven subgrid-scale closures
 
-Code, configurations and trained models for the paper of the same title. The models are trained with a rotation-invariant loss (the mean squared error of the orthonormal-basis coefficients of the deviatoric SGS stress, `src/deviatoric.py`); these runs have barcodes starting with `26_09`, except the depth sweeps of Appendix A in `outputs/depth_ESCNN` and `outputs/depth_CNNaug`, which start with `26_12`. Runs with earlier barcodes (`26_02` to `26_08`) in `outputs/`, and the folders `outputs/test`, `outputs/march18_escnn` and the `outputs/26_06_05_*` runs, are from earlier development with the non-invariant loss and are kept for reference; no result in the paper uses them.
+Code, configurations and trained models for the paper of the same title. The models are trained with a rotation-invariant loss (the mean squared error of the orthonormal-basis coefficients of the deviatoric SGS stress, `src/deviatoric.py`); these runs have barcodes starting with `26_09`, except the depth sweeps of Appendix A in `outputs/depth_ESCNN` and `outputs/depth_CNNaug`, which start with `26_12`.
 
 We used `uv`. To set up the environment and install requirements:
 ```
@@ -11,7 +11,7 @@ uv sync
 We have included scripts we used to download data from the Johns Hopkins Turbulence Database. See the `dataset_creation/` folder. The data paths in `src/global_config.py`, `dataset_creation/` and the run configs point to our cluster and must be edited for another machine.
 
 # Configurations
-`configs/sweeps/` is the authoritative set of configurations for the models in the paper (parameter sweeps, data-size sweeps, seeds, filter ratios and the box-mean normalization control), with `configs/middle/` for the channel-centre models of Table 3. Sweeps are run with `src/sweep.py` and single models with `src/train.py`; `run_paper_sweeps.sh` lists the commands used.
+`configs/sweeps/` is the authoritative set of configurations for the models in the paper (parameter sweeps, data-size sweeps, seeds, filter ratios and the box-mean normalization control), with `configs/middle/` for the channel-centre models of Table 3. Sweeps are run with `src/sweep.py` and single models with `src/train.py`. On our Slurm cluster, the `26_09` runs were launched as job arrays by `sbatch_campaign.sh` from `campaign_manifest.txt` and `campaign_manifest_phase2.txt`, which together list every `26_09` run, and the depth sweeps by `run_paper_sweeps.sh` through `sbatch_sweep_gpu.sh` and `sbatch_training_gpu.sh`. `sbatch_datasets.sh` builds the box-mean and filter-ratio datasets, and the other `sbatch_*.sh` scripts run the GPU analyses listed in `analysis/README.md`.
 
 The depth sweeps of Appendix A (Figs. 8 and 9) are in `configs/sweeps/depth/`, one config per depth and width. Depth 4 is not repeated there; it comes from the parameter sweeps.
 

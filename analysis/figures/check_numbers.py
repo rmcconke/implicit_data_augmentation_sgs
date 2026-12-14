@@ -1,8 +1,7 @@
 """Numbers quoted in Section 3 alongside Figs. 3, 5 and 6.
 
 From the run inventory and the Frobenius-normalized equivariance errors: the
-ESCNN/CNN validation-loss crossover in parameters (invariant-loss runs, and the
-earlier 26_05 runs trained with the non-invariant loss, for comparison), ESCNN/CNN loss ratios at matched parameter
+ESCNN/CNN validation-loss crossover in parameters, ESCNN/CNN loss ratios at matched parameter
 count and at matched wall-clock time, the loss reduction across the ESCNN sweep, the
 excess of the selected pointwise models over their sweep minimum, the change in
 validation loss and log-log slope of every data-size sweep, and the extrapolated
@@ -26,7 +25,7 @@ parser.add_argument('--frob', default=os.path.join(_common.RESULTS, 'equiv_error
 args = parser.parse_args()
 inv = pd.read_csv(args.inventory)
 frob = pd.read_csv(args.frob)
-new = inv[inv.new & inv.has_eval]; old = inv[~inv.new & inv.has_eval]
+new = inv[inv.new & inv.has_eval]
 L = 'Re1000_nearwall_val_loss'
 def li(x, y, q): return np.exp(np.interp(np.log(q), np.log(x), np.log(y)))
 def cross(df_e, df_c, col='param_count'):
@@ -34,9 +33,8 @@ def cross(df_e, df_c, col='param_count'):
     xs = np.logspace(np.log10(max(e[col].min(), c[col].min())), np.log10(min(e[col].max(), c[col].max())), 40001)
     d = np.log(li(e[col], e[L], xs)) - np.log(li(c[col], c[L], xs))
     return xs[np.where(np.diff(np.sign(d)) != 0)[0]], xs, d
-for tag, d in [('invariant loss (26_09)', new), ('non-invariant loss (26_05)', old)]:
-    x, _, _ = cross(d[d.sweep == 'ESCNN_params'], d[d.sweep == 'CNNaug_params'])
-    print(f'{tag} ESCNN/CNN val-loss crossover (params):', x)
+x, _, _ = cross(new[new.sweep == 'ESCNN_params'], new[new.sweep == 'CNNaug_params'])
+print('invariant loss (26_09) ESCNN/CNN val-loss crossover (params):', x)
 e = new[new.sweep == 'ESCNN_params'].sort_values('param_count'); c = new[new.sweep == 'CNNaug_params'].sort_values('param_count')
 print('\nESCNN/CNN val-loss ratio at ESCNN sizes (CNN log-log interpolated):')
 for _, r in e.iterrows():
