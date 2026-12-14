@@ -1,6 +1,6 @@
 # Rotational equivariance and locality in data-driven subgrid-scale closures
 
-Code, configurations and trained models for the paper of the same title. The models are trained with a rotation-invariant loss (the mean squared error of the orthonormal-basis coefficients of the deviatoric SGS stress, `src/deviatoric.py`); these runs have barcodes starting with `26_09`, except the depth sweeps of Appendix A in `outputs/depth_ESCNN` and `outputs/depth_CNNaug`, which start with `26_12`.
+Code, configurations and trained models for the paper of the same title ([arXiv:2607.26850](https://arxiv.org/abs/2607.26850)), archived on Zenodo ([10.5281/zenodo.25202109](https://doi.org/10.5281/zenodo.25202109)). The models are trained with a rotation-invariant loss (the mean squared error of the orthonormal-basis coefficients of the deviatoric SGS stress, `src/deviatoric.py`); these runs have barcodes starting with `26_09`, except the depth sweeps of Appendix A in `outputs/depth_ESCNN` and `outputs/depth_CNNaug`, which start with `26_12`.
 
 We used `uv`. To set up the environment and install requirements:
 ```
@@ -29,7 +29,7 @@ The two largest ESCNN checkpoints (2,955,456 and 740,448 parameters; `outputs/ES
 `analysis/README.md` maps each table, figure and quoted number in the paper to the script and command that produces it.
 
 # Citation
-R. McConkey, J. Balla, E. Hofgard, T. Smidt and A. Bodner, Rotational equivariance and locality in data-driven subgrid-scale closures, Computer Methods in Applied Mechanics and Engineering (accepted, 2026). arXiv:2607.26850.
+R. McConkey, J. Balla, E. Hofgard, T. Smidt and A. Bodner, Rotational equivariance and locality in data-driven subgrid-scale closures, Computer Methods in Applied Mechanics and Engineering (accepted, 2026). [arXiv:2607.26850](https://arxiv.org/abs/2607.26850).
 
 ```
 @article{McConkey2026equivariance,
