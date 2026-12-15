@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Rotational equivariance and locality in data-driven subgrid-scale closures (code and results)"
+type: software
+authors:
+  - family-names: McConkey
+    given-names: Ryley
+    orcid: "https://orcid.org/0000-0003-0674-1849"
+  - family-names: Balla
+    given-names: Julia
+    orcid: "https://orcid.org/0000-0001-6831-2877"
+repository-code: "https://github.com/rmcconke/implicit_data_augmentation_sgs"
+doi: 10.5281/zenodo.25202109
+license: MIT
+preferred-citation:
+  type: article
+  title: "Rotational equivariance and locality in data-driven subgrid-scale closures"
+  authors:
+    - family-names: McConkey
+      given-names: Ryley
+    - family-names: Balla
+      given-names: Julia
+    - family-names: Hofgard
+      given-names: Elyssa
+    - family-names: Smidt
+      given-names: Tess
+    - family-names: Bodner
+      given-names: Abigail
+  journal: "Computer Methods in Applied Mechanics and Engineering"
+  volume: 465
+  start: 119690
+  year: 2027
+  doi: 10.1016/j.cma.2026.119690
+  url: "https://doi.org/10.1016/j.cma.2026.119690"
